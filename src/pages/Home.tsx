@@ -7,7 +7,7 @@ import {
 } from 'react-icons/fa';
 import { 
   SiTypescript, SiMongodb, SiPostgresql, 
-  SiMysql, SiSpringboot, SiFlask, SiOdoo
+  SiMysql, SiSpringboot, SiFlask
 } from 'react-icons/si';
 
 const Home = () => {
@@ -26,7 +26,6 @@ const Home = () => {
     { icon: SiMysql, name: 'MySQL', color: 'text-orange-400' },
     { icon: SiSpringboot, name: 'Spring Boot', color: 'text-green-600' },
     { icon: SiFlask, name: 'Flask', color: 'text-gray-700' },
-    { icon: SiOdoo, name: 'Odoo', color: 'text-purple-600' },
     { icon: FaDatabase, name: 'SQL Server', color: 'text-red-600' }
   ];
   return (
