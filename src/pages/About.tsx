@@ -1,4 +1,25 @@
 import { motion } from 'framer-motion';
+import { FaBrain, FaUsers, FaPuzzlePiece, FaComments, FaClock, FaSync } from 'react-icons/fa';
+
+const getSkillIcon = (skillName: string) => {
+  const iconClassName = "w-8 h-8 text-primary";
+  switch (skillName) {
+    case "Capacidad de aprendizaje rápido":
+      return <FaBrain className={iconClassName} />;
+    case "Trabajo en equipo":
+      return <FaUsers className={iconClassName} />;
+    case "Resolución de problemas":
+      return <FaPuzzlePiece className={iconClassName} />;
+    case "Comunicación":
+      return <FaComments className={iconClassName} />;
+    case "Gestión del tiempo":
+      return <FaClock className={iconClassName} />;
+    case "Adaptabilidad":
+      return <FaSync className={iconClassName} />;
+    default:
+      return <FaBrain className={iconClassName} />;
+  }
+};
 
 const About = () => {
   const personalInfo = {
@@ -16,12 +37,12 @@ const About = () => {
     {
       degree: "Ing. En Desarrollo y Gestión de Software",
       institution: "Universidad Tecnológica Fidel Velázquez",
-      period: "2021 - 2023"
+      period: "2023 - 2025"
     },
     {
       degree: "Técnico Superior Universitario en Tecnologías de la Información",
       institution: "Universidad Tecnológica Fidel Velázquez",
-      period: "2019 - 2021"
+      period: "2021 - 2023"
     }
   ];
 
@@ -34,15 +55,15 @@ const About = () => {
       { name: 'Angular', experience: 'Intermedio', projects: 'Desarrollo de dashboards' }
     ],
     "Desarrollo Backend": [
-      { name: 'Node.js', experience: 'Intermedio-Avanzado', projects: 'APIs RESTful y microservicios' },
+      { name: 'Node.js', experience: 'Intermedio-Avanzado', projects: 'APIs RESTful' },
       { name: 'PHP', experience: 'Avanzado', projects: 'Sistemas de gestión y CMS' },
-      { name: 'Python', experience: 'Intermedio-Avanzado', projects: 'Automatización y APIs' },
+      { name: 'Python', experience: 'Intermedio', projects: 'Automatización y APIs' },
       { name: 'Java', experience: 'Intermedio', projects: 'Aplicaciones empresariales' },
       { name: 'Spring Boot', experience: 'Intermedio', projects: 'Microservicios y APIs' }
     ],
     "Bases de Datos": [
       { name: 'MongoDB', experience: 'Intermedio-Avanzado', projects: 'Aplicaciones NoSQL' },
-      { name: 'PostgreSQL', experience: 'Avanzado', projects: 'Sistemas transaccionales' },
+      { name: 'PostgreSQL', experience: 'Avanzado', projects: 'Sistemas empresariales' },
       { name: 'MySQL', experience: 'Avanzado', projects: 'Aplicaciones web complejas' },
       { name: 'SQL Server', experience: 'Intermedio-Avanzado', projects: 'Sistemas empresariales' }
     ],
@@ -69,59 +90,92 @@ const About = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen py-16 px-6 
-                 bg-gradient-to-br from-indigo-500 via-purple-500 to-blue-500 
-                 dark:from-gray-900 dark:via-gray-950 dark:to-black
-                 text-white"
+      className="min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-blue-500 
+                 dark:from-gray-900 dark:via-gray-950 dark:to-black"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Encabezado */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        {/* Header with Avatar */}
         <motion.div
-          initial={{ y: -20 }}
-          animate={{ y: 0 }}
-          className="text-center mb-16"
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className="text-center relative mb-16"
         >
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-4">
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 overflow-hidden rounded-full border-4 border-white shadow-xl"
+          >
+            <img
+              src="https://avatars.githubusercontent.com/Antonio-1000"
+              alt="Profile"
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.src = 'https://via.placeholder.com/150?text=AF';
+              }}
+            />
+          </motion.div>
+          <motion.h1
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="text-4xl md:text-6xl font-bold text-white mb-4"
+          >
             Sobre Mí
-          </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400">
-            Desarrollador Full Stack
-          </p>
+          </motion.h1>
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="inline-flex items-center justify-center space-x-2 text-white/90"
+          >
+            <span className="text-lg">Desarrollador Full Stack</span>
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"/>
+          </motion.div>
         </motion.div>
 
-        {/* Información Personal */}
+        {/* Professional Profile Card */}
         <motion.section
-          initial={{ x: -50, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="mb-16 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="mb-12 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 md:p-8"
         >
-          <h2 className="text-3xl font-bold mb-6 text-primary">Perfil Profesional</h2>
-          <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+          <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900 dark:text-white 
+                        bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
+            Perfil Profesional
+          </h2>
+          <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
             {personalInfo.objetivo}
           </p>
         </motion.section>
 
         {/* Educación */}
         <motion.section
-          initial={{ x: 50, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="mb-16 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="mb-12 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 md:p-8"
         >
-          <h2 className="text-3xl font-bold mb-6 text-primary">Educación</h2>
-          <div className="space-y-6">
+          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-gray-900 dark:text-white 
+                        bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
+            Educación
+          </h2>
+          <div className="space-y-8">
             {education.map((edu, index) => (
               <motion.div
                 key={edu.degree}
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.4 + index * 0.1 }}
-                className="border-l-4 border-primary pl-4"
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.7 + index * 0.1 }}
+                className="relative pl-8 before:absolute before:left-0 before:top-0 before:bottom-0 
+                          before:w-1 before:bg-gradient-to-b before:from-primary before:to-blue-600 
+                          before:rounded-full hover:translate-x-2 transition-transform duration-300"
               >
-                <h3 className="text-xl font-semibold">{edu.degree}</h3>
-                <p className="text-gray-600 dark:text-gray-400">{edu.institution}</p>
-                <p className="text-gray-500 dark:text-gray-500">{edu.period}</p>
+                <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">{edu.degree}</h3>
+                <p className="text-primary dark:text-primary-400 font-medium mt-1">{edu.institution}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{edu.period}</p>
               </motion.div>
             ))}
           </div>
@@ -131,36 +185,51 @@ const About = () => {
         <motion.section
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="mb-16 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8"
+          transition={{ delay: 0.8 }}
+          className="mb-12 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 md:p-8"
         >
-          <h2 className="text-3xl font-bold mb-6 text-primary">Habilidades Técnicas</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-gray-900 dark:text-white 
+                        bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
+            Habilidades Técnicas
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
             {Object.entries(technicalSkills).map(([category, skills], categoryIndex) => (
-              <div key={category} className="space-y-4">
-                <h3 className="text-xl font-semibold mb-4">{category}</h3>
-                {skills.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + categoryIndex * 0.1 + skillIndex * 0.05 }}
-                    className="mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hover:shadow-lg transition-all"
-                  >
-                    <div className="flex flex-col">
-                      <div className="flex justify-between items-center mb-2">
-                        <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-200">{skill.name}</h4>
-                        <span className="px-3 py-1 text-sm font-medium rounded-full bg-primary bg-opacity-10 text-primary">
-                          {skill.experience}
-                        </span>
+              <motion.div
+                key={category}
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.9 + categoryIndex * 0.1 }}
+                className="space-y-4"
+              >
+                <h3 className="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100">{category}</h3>
+                <div className="space-y-4">
+                  {skills.map((skill, skillIndex) => (
+                    <motion.div
+                      key={skill.name}
+                      initial={{ scale: 0.95, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: 1 + categoryIndex * 0.1 + skillIndex * 0.05 }}
+                      className="p-4 rounded-xl bg-gradient-to-r from-gray-50 to-gray-100 
+                                dark:from-gray-700/50 dark:to-gray-800/50 
+                                hover:shadow-lg hover:scale-105 transition-all duration-300"
+                    >
+                      <div className="flex flex-col space-y-2">
+                        <div className="flex justify-between items-center">
+                          <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{skill.name}</h4>
+                          <span className="px-3 py-1 text-sm font-medium rounded-full 
+                                         bg-gradient-to-r from-primary/20 to-blue-500/20 
+                                         text-primary dark:text-primary-400">
+                            {skill.experience}
+                          </span>
+                        </div>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                          {skill.projects}
+                        </p>
                       </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {skill.projects}
-                      </p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
             ))}
           </div>
         </motion.section>
@@ -169,23 +238,53 @@ const About = () => {
         <motion.section
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8"
+          transition={{ delay: 1.1 }}
+          className="mb-12 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 md:p-8"
         >
-          <h2 className="text-3xl font-bold mb-6 text-primary">Habilidades Blandas</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-gray-900 dark:text-white 
+                        bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
+            Habilidades Blandas
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {softSkills.map((skill, index) => (
               <motion.div
                 key={skill.skill}
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.6 + index * 0.1 }}
-                className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hover:shadow-md transition-all"
+                transition={{ delay: 1.2 + index * 0.1 }}
+                whileHover={{ scale: 1.05 }}
+                className="p-6 rounded-xl bg-gradient-to-br from-white to-gray-50 
+                          dark:from-gray-700/50 dark:to-gray-800/50 
+                          shadow-lg hover:shadow-xl transition-all duration-300
+                          border border-gray-100 dark:border-gray-700"
               >
-                <h3 className="text-lg font-semibold mb-2 text-primary">{skill.skill}</h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">{skill.description}</p>
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                    {getSkillIcon(skill.skill)}
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100">{skill.skill}</h3>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm">{skill.description}</p>
+                </div>
               </motion.div>
             ))}
+          </div>
+        </motion.section>
+
+        {/* Ubicación */}
+        <motion.section
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 1.3 }}
+          className="bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl shadow-xl p-6 md:p-8"
+        >
+          <div className="flex items-center justify-center space-x-3 text-gray-600 dark:text-gray-400">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>{personalInfo.ubicacion}</span>
           </div>
         </motion.section>
       </div>

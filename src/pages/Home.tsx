@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Player } from '@lottiefiles/react-lottie-player';
+import { Link } from 'react-router-dom';
 import { 
   FaReact, FaNodeJs, FaPython, FaJava, FaPhp, 
   FaHtml5, FaCss3Alt, FaJs, FaDatabase 
@@ -48,8 +49,8 @@ const Home = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight"
           >
-            <span className="block">Hola, soy</span>
-            <span className="block text-primary">Antonio Dimas Fernández</span>
+            <span className="block text-primary">¡Hola! 👋</span>
+            <span className="block mt-2">Soy Antonio</span>
           </motion.h1>
           <motion.p
             initial={{ y: -20, opacity: 0 }}
@@ -57,7 +58,15 @@ const Home = () => {
             transition={{ duration: 0.5, delay: 0.4 }}
             className="mt-3 text-sm sm:text-base md:text-lg lg:text-xl text-gray-200"
           >
-            Desarrollador Web Full Stack & Ingeniero en Desarrollo y Gestión de Software
+            Ingeniero de Software & Desarrollador Full Stack
+          </motion.p>
+          <motion.p
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+            className="mt-4 text-sm sm:text-base md:text-lg text-gray-300"
+          >
+            Con 3 años de experiencia empresarial en desarrollo de software
           </motion.p>
         </div>
 
@@ -96,7 +105,7 @@ const Home = () => {
                 }}
                 style={{
                   left: '50%',
-                  top: '50%',
+                  top: '35%',
                   transform: 'translate(-50%, -50%)',
                 }}
               >
@@ -115,20 +124,20 @@ const Home = () => {
         className="mt-5 max-w-md mx-auto sm:flex sm:justify-center gap-3"
       >
         <div className="rounded-md shadow w-full sm:w-auto">
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="w-full flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary/90 sm:py-4 sm:text-lg"
           >
             Contáctame
-          </a>
+          </Link>
         </div>
         <div className="rounded-md shadow w-full sm:w-auto">
-          <a
-            href="#projects"
+          <Link
+            to="/projects"
             className="w-full flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-primary bg-white hover:bg-gray-50 dark:bg-dark dark:hover:bg-gray-800 sm:py-4 sm:text-lg"
           >
             Ver Proyectos
-          </a>
+          </Link>
         </div>
       </motion.div>
     </div>

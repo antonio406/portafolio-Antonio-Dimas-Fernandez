@@ -1,103 +1,117 @@
-import { ReactNode, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { FaMoon, FaSun } from 'react-icons/fa';
+import { ReactNode, useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 interface MainLayoutProps {
   children: ReactNode;
 }
 
 const MainLayout = ({ children }: MainLayoutProps) => {
-  const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('darkMode') === 'true';
-    }
-    return false;
-  });
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    localStorage.setItem('darkMode', darkMode.toString());
-  }, [darkMode]);
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }, [location.pathname]);
+
+  const menuItems = [
+    { path: '/', label: 'Inicio' },
+    { path: '/about', label: 'Sobre Mí' },
+    { path: '/projects', label: 'Proyectos' },
+    { path: '/contact', label: 'Contacto' }
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="bg-white dark:bg-dark shadow-md">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#1F2937] shadow-lg">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo/Nombre */}
-            <div className="flex-1">
-              <Link to="/" className="flex-shrink-0 flex items-center">
-                <span className="text-xl font-bold text-primary">Antonio Dimas</span>
+            <div className="flex items-center">
+              <Link to="/" className="flex-shrink-0">
+                <span className="text-xl font-bold text-white hover:text-gray-200 transition-colors">
+                  Antonio Dimas
+                </span>
               </Link>
             </div>
             
-            {/* Menú Central */}
-            <div className="flex-1 flex justify-center">
-              <div className="hidden sm:flex sm:space-x-5">
-                <Link to="/" className="text-gray-700 dark:text-gray-300 hover:text-primary px-3 py-2 transition-colors duration-200">
-                  Inicio
+            {/* Menú Desktop */}
+            <div className="hidden sm:flex sm:items-center sm:space-x-5">
+              {menuItems.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`px-3 py-2 rounded-md transition-all duration-200
+                            ${location.pathname === item.path 
+                              ? 'text-white bg-[#374151]' 
+                              : 'text-gray-300 hover:text-white hover:bg-[#374151]'
+                            }`}
+                >
+                  {item.label}
                 </Link>
-                <Link to="/about" className="text-gray-700 dark:text-gray-300 hover:text-primary px-3 py-2 transition-colors duration-200">
-                  Sobre Mí
-                </Link>
-                <Link to="/projects" className="text-gray-700 dark:text-gray-300 hover:text-primary px-3 py-2 transition-colors duration-200">
-                  Proyectos
-                </Link>
-                <Link to="/contact" className="text-gray-700 dark:text-gray-300 hover:text-primary px-3 py-2 transition-colors duration-200">
-                  Contacto
-                </Link>
-              </div>
+              ))}
             </div>
 
-            {/* Botón de Tema */}
-            <div className="flex-1 flex justify-end">
+            {/* Botón Menú Móvil */}
+            <div className="flex items-center sm:hidden">
               <button
-                onClick={() => setDarkMode(!darkMode)}
-                className="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
-                aria-label="Cambiar tema"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="p-2 rounded-md text-gray-300 hover:text-white hover:bg-[#374151]"
               >
-                {darkMode ? (
-                  <FaSun className="h-5 w-5" />
-                ) : (
-                  <FaMoon className="h-5 w-5" />
-                )}
+                <svg
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d={isMenuOpen 
+                      ? "M6 18L18 6M6 6l12 12"
+                      : "M4 6h16M4 12h16M4 18h16"
+                    }
+                  />
+                </svg>
               </button>
             </div>
           </div>
         </nav>
+        {/* Menú Móvil */}
+        <div className={`sm:hidden ${isMenuOpen ? 'block' : 'hidden'}`}>
+          <div className="px-2 pt-2 pb-3 space-y-1 bg-white shadow-lg">
+            {menuItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200
+                          ${location.pathname === item.path 
+                            ? 'text-primary bg-primary/10' 
+                            : 'text-gray-700 hover:text-primary hover:bg-gray-100'
+                          }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
       </header>
+
+      {/* Espaciador para el header fijo */}
+      <div className="h-16"></div>
       
       <main className="flex-grow">
         {children}
       </main>
       
-      <footer className="bg-white dark:bg-dark shadow-md mt-auto">
+      <footer className="bg-[#1F2937] shadow-lg">
         <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
-            <div className="text-gray-700 dark:text-gray-300">
-              © {new Date().getFullYear()} Tu Nombre. Todos los derechos reservados.
-            </div>
-            <div className="flex space-x-6">
-              <a
-                href="https://github.com/tuusuario"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://linkedin.com/in/tuusuario"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary"
-              >
-                LinkedIn
-              </a>
-            </div>
+          <div className="text-center text-gray-300">
+            <p className="text-sm">© {new Date().getFullYear()} Antonio Dimas. Todos los derechos reservados.</p>
           </div>
         </div>
       </footer>
