@@ -20,39 +20,39 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group relative bg-[#2D3748] rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
+      className="group relative bg-[#0e231a]/85 backdrop-blur-xl rounded-3xl metallic-dual-border 
+                 hover:border-[#4cd137] overflow-hidden shadow-2xl hover:shadow-grass-500/25 
+                 transform hover:-translate-y-2 transition-all duration-500"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 z-10"></div>
-      
-      <div className="relative aspect-[16/9] overflow-hidden">
+      <div className="relative aspect-[16/9] overflow-hidden bg-[#081811]">
         {!imageError && project.liveUrl ? (
           <img
             src={previewUrl}
             alt={project.title}
-            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
             onError={() => setImageError(true)}
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
-            <span className="text-gray-400">Vista previa no disponible</span>
+          <div className="w-full h-full bg-[#081811] flex items-center justify-center border-b border-[#1e4f35]">
+            <span className="text-emerald-200/70 text-sm font-bold">Vista previa no disponible</span>
           </div>
         )}
       </div>
 
-      <div className="relative z-20 p-6">
-        <h3 className="text-xl font-bold mb-2 text-white group-hover:text-primary transition-colors">
+      <div className="relative z-20 p-6 sm:p-7">
+        <h3 className="text-xl font-extrabold mb-3 text-white group-hover:text-[#73f0a5] transition-colors">
           {project.title}
         </h3>
-        <p className="text-gray-300 text-sm mb-4 line-clamp-2">
+        <p className="text-emerald-100/90 text-sm mb-5 line-clamp-3 leading-relaxed font-medium">
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2 mb-6">
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 text-xs font-medium bg-gray-700/50 text-gray-300 rounded-full
-                         border border-gray-600"
+              className="px-3 py-1 text-xs font-black bg-[#081811] text-[#73f0a5] rounded-xl
+                         border border-[#73f0a5]/40 shadow-sm"
             >
               {tech}
             </span>
@@ -65,8 +65,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-sm font-medium text-gray-300 hover:text-white 
-                       transition-colors group"
+              className="inline-flex items-center text-sm font-extrabold text-sky-300 hover:text-sky-200 
+                       bg-[#081811] px-4 py-2 rounded-xl border border-sky-400/40 hover:border-sky-300 transition-all group"
             >
               <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/>
@@ -130,11 +130,13 @@ const Projects = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="min-h-screen pt-8 pb-16 px-4 sm:px-6 
-                 bg-gradient-to-br from-indigo-500 via-purple-500 to-blue-500 
-                 dark:from-gray-900 dark:via-gray-950 dark:to-black
-                 text-gray-100"
+                 bg-gradient-to-br from-[#081510] via-[#0f2c1f] to-[#06120c] relative overflow-hidden text-white"
     >
-      <div className="max-w-6xl mx-auto">
+      {/* Decorative glows */}
+      <div className="absolute top-1/3 left-10 w-96 h-96 bg-grass-400/20 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-sky-400/20 rounded-full filter blur-3xl pointer-events-none"></div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
         {/* Sección de Proyectos */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
@@ -142,10 +144,10 @@ const Projects = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-100 to-gray-300 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-6xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-sky-300 bg-clip-text text-transparent">
             Mis Proyectos
           </h1>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+          <p className="text-lg text-emerald-100 max-w-2xl mx-auto font-medium">
             Una selección de mis trabajos más recientes, desarrollados con las últimas tecnologías web.
           </p>
         </motion.div>
@@ -170,10 +172,10 @@ const Projects = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-center mt-24 mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-100 to-gray-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl md:text-5xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-sky-300 bg-clip-text text-transparent">
             Experiencia Profesional
           </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+          <p className="text-lg text-emerald-100 max-w-2xl mx-auto font-medium">
             Documentación oficial y certificaciones que respaldan mi trayectoria profesional.
           </p>
         </motion.div>
@@ -198,10 +200,10 @@ const Projects = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-center mt-24 mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-gray-100 to-gray-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl md:text-5xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-sky-300 bg-clip-text text-transparent">
             Soporte Técnico Web
           </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+          <p className="text-lg text-emerald-100 max-w-2xl mx-auto font-medium">
             Sitios web a los que he brindado soporte técnico y mantenimiento.
           </p>
         </motion.div>
@@ -228,43 +230,29 @@ const Projects = () => {
   );
 };
 
-const SectionTitle = ({ title, subtitle, className = "" }: { title: string; subtitle: string; className?: string }) => (
-  <div className={`text-center mb-10 ${className}`}>
-    <motion.h1
-      initial={{ y: -20 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, delay: 0.2 }}
-      className="text-4xl font-extrabold"
-    >
-      {title}
-    </motion.h1>
-    <p className="text-gray-200 mt-2 text-sm">{subtitle}</p>
-  </div>
-);
-
 const DocCard = ({ doc, index }: { doc: Doc; index: number }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      whileHover={{ scale: 1.02 }}
-      className="group relative bg-[#2D3748] rounded-xl overflow-hidden hover:shadow-2xl 
-                 transition-all duration-300 border border-gray-700/50 p-6"
+      whileHover={{ scale: 1.03 }}
+      className="group relative bg-[#0e231a]/85 backdrop-blur-xl rounded-3xl overflow-hidden shadow-2xl 
+                 transition-all duration-300 metallic-dual-border hover:border-sky-400 p-7"
     >
       <div className="relative z-10">
-        <h3 className="text-xl font-bold mb-2 text-white group-hover:text-primary transition-colors">
+        <h3 className="text-xl font-extrabold mb-3 text-white group-hover:text-sky-300 transition-colors">
           {doc.title}
         </h3>
-        <p className="text-gray-300 text-sm mb-6">
+        <p className="text-emerald-100/90 text-sm mb-6 leading-relaxed font-medium">
           {doc.description}
         </p>
         <a
           href={doc.fileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center text-sm font-medium text-gray-300 hover:text-white 
-                   transition-colors group"
+          className="inline-flex items-center text-sm font-extrabold text-[#73f0a5] hover:text-white 
+                   bg-[#081811] px-4 py-2 rounded-xl border border-[#73f0a5]/40 transition-all group"
         >
           <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 3l8 8h-6v10h-4v-10h-6l8-8z"/>
@@ -272,8 +260,6 @@ const DocCard = ({ doc, index }: { doc: Doc; index: number }) => {
           Ver documento
         </a>
       </div>
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-700/0 to-gray-900/30 opacity-0 
-                    group-hover:opacity-100 transition-opacity duration-300"></div>
     </motion.div>
   );
 };

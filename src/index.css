@@ -6,16 +6,41 @@
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color-scheme: light dark;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: #081510;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  @apply bg-white dark:bg-dark text-dark dark:text-white;
+  @apply bg-[#081510] text-white antialiased;
+}
+
+::selection {
+  background-color: #4cd137;
+  color: #0f172a;
+}
+
+@keyframes metallic-shine {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(200%) rotate(25deg); }
+}
+
+.animate-metallic-shine {
+  animation: metallic-shine 4s infinite linear;
+}
+
+/* Glassmorphism metal duo tone border */
+.metallic-dual-border {
+  border: 1px solid rgba(115, 240, 165, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(76, 209, 55, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+.metallic-dual-border-sky {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
 }

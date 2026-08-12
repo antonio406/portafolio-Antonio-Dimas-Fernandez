@@ -69,32 +69,41 @@ const Contact = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen py-16 px-6 bg-gradient-to-br from-indigo-500 via-purple-500 to-blue-500 
-                 dark:from-gray-900 dark:via-gray-950 dark:to-black text-white"
+      className="min-h-screen py-16 px-6 bg-gradient-to-br from-[#081510] via-[#0f2c1f] to-[#06120c] relative overflow-hidden text-white"
     >
-      <div className="max-w-7xl mx-auto">
+      {/* Decorative background glows */}
+      <div className="absolute top-1/4 left-10 w-96 h-96 bg-grass-400/20 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-sky-400/20 rounded-full filter blur-3xl pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-12">
           <motion.h1
             initial={{ y: -20 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-4xl tracking-tight font-extrabold text-gray-100 sm:text-5xl md:text-6xl"
+            className="text-4xl tracking-tight font-black sm:text-5xl md:text-6xl text-white"
           >
-            Contacto
+            Contacto<span className="text-[#4cd137] animate-pulse">.</span>
           </motion.h1>
           <motion.div
             initial={{ y: -20 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-3 space-y-4"
+            className="mt-4 space-y-4"
           >
-            <p className="text-xl text-gray-300">
-              ¿Tienes alguna pregunta? ¡Contáctame!
+            <p className="text-xl text-sky-300 font-extrabold">
+              ¿Tienes alguna pregunta o propuesta? ¡Hablemos!
             </p>
-            <div className="flex flex-col space-y-2 text-gray-300">
-              <p>📱 Teléfono: <a href="tel:5613769390" className="text-primary hover:text-primary/80 transition-colors">5613769390</a></p>
-              <p>📧 Email: <a href="mailto:dimasantonio022@gmail.com" className="text-primary hover:text-primary/80 transition-colors">dimasantonio022@gmail.com</a></p>
-              <p>📍 Ubicación: Av. Bosque Almez 217, Col. El dorado, León de los Aldama, Guanajuato, C.P. 37590, México</p>
+            <div className="flex flex-col items-center justify-center space-y-3 text-emerald-100 text-base font-semibold">
+              <p className="flex items-center gap-2 bg-[#0e231a] px-4 py-2 rounded-xl border border-[#1e4f35]">
+                📱 Teléfono: <a href="tel:5613769390" className="text-[#73f0a5] hover:text-white font-extrabold transition-colors">5613769390</a>
+              </p>
+              <p className="flex items-center gap-2 bg-[#0e231a] px-4 py-2 rounded-xl border border-[#1e4f35]">
+                📧 Email: <a href="mailto:dimasantonio022@gmail.com" className="text-sky-300 hover:text-white font-extrabold transition-colors">dimasantonio022@gmail.com</a>
+              </p>
+              <p className="flex items-center gap-2 text-emerald-100 bg-[#0e231a] px-4 py-2 rounded-xl border border-[#1e4f35]">
+                📍 Ubicación: <span className="text-white font-black">Estado de México, México</span>
+              </p>
             </div>
           </motion.div>
         </div>
@@ -103,14 +112,14 @@ const Contact = () => {
           initial={{ y: 20 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="max-w-lg mx-auto bg-white/10 backdrop-blur-sm rounded-lg p-6 shadow-xl"
+          className="max-w-lg mx-auto bg-[#0e231a]/85 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl metallic-dual-border"
         >
           <form ref={form} onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-200">
+              <label htmlFor="name" className="block text-sm font-extrabold text-white mb-2">
                 Nombre
               </label>
-              <div className="mt-1">
+              <div>
                 <input
                   type="text"
                   name="name"
@@ -118,19 +127,19 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm 
-                           border-gray-600 rounded-md bg-white/10 
-                           placeholder-gray-400 text-white p-3"
+                  className="w-full sm:text-sm border border-[#1e4f35] rounded-2xl bg-[#081811] 
+                           placeholder-emerald-200/50 text-white p-4 focus:outline-none 
+                           focus:ring-2 focus:ring-[#4cd137] focus:border-transparent transition-all"
                   placeholder="Tu nombre"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-200">
+              <label htmlFor="email" className="block text-sm font-extrabold text-white mb-2">
                 Email
               </label>
-              <div className="mt-1">
+              <div>
                 <input
                   type="email"
                   name="email"
@@ -138,19 +147,19 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm 
-                           border-gray-600 rounded-md bg-white/10 
-                           placeholder-gray-400 text-white p-3"
+                  className="w-full sm:text-sm border border-[#1e4f35] rounded-2xl bg-[#081811] 
+                           placeholder-emerald-200/50 text-white p-4 focus:outline-none 
+                           focus:ring-2 focus:ring-[#4cd137] focus:border-transparent transition-all"
                   placeholder="tu@email.com"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-200">
+              <label htmlFor="message" className="block text-sm font-extrabold text-white mb-2">
                 Mensaje
               </label>
-              <div className="mt-1">
+              <div>
                 <textarea
                   name="message"
                   id="message"
@@ -158,9 +167,9 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={4}
-                  className="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm 
-                           border-gray-600 rounded-md bg-white/10 
-                           placeholder-gray-400 text-white p-3 resize-none"
+                  className="w-full sm:text-sm border border-[#1e4f35] rounded-2xl bg-[#081811] 
+                           placeholder-emerald-200/50 text-white p-4 focus:outline-none 
+                           focus:ring-2 focus:ring-[#4cd137] focus:border-transparent transition-all resize-none"
                   placeholder="Escribe tu mensaje aquí..."
                 />
               </div>
@@ -170,11 +179,11 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="inline-flex items-center px-6 py-3 border border-transparent 
-                         text-base font-medium rounded-md shadow-sm text-white 
-                         bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 
-                         focus:ring-offset-2 focus:ring-primary disabled:opacity-50
-                         disabled:cursor-not-allowed transition-all duration-200"
+                className="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 border border-transparent 
+                         text-base font-black rounded-2xl shadow-xl shadow-grass-500/30 text-white 
+                         bg-gradient-to-r from-grass-600 via-grass-500 to-sky-500 hover:from-grass-500 hover:to-sky-400 
+                         metallic-dual-border focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4cd137] 
+                         disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-1 transition-all duration-200"
               >
                 {status === 'sending' ? 'Enviando...' : 'Enviar mensaje'}
               </button>
@@ -185,7 +194,7 @@ const Contact = () => {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 bg-green-500/20 border border-green-500/50 rounded-md text-green-200 text-center"
+                className="p-4 bg-[#52c41a]/20 metallic-dual-border rounded-2xl text-[#73f0a5] font-extrabold text-center text-sm"
               >
                 ¡Mensaje enviado correctamente!
               </motion.div>
@@ -195,7 +204,7 @@ const Contact = () => {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 bg-red-500/20 border border-red-500/50 rounded-md text-red-200 text-center"
+                className="p-4 bg-red-500/20 border border-red-500/50 rounded-2xl text-red-200 font-extrabold text-center text-sm"
               >
                 {errorMessage || 'Error al enviar el mensaje. Por favor, intenta nuevamente.'}
               </motion.div>
