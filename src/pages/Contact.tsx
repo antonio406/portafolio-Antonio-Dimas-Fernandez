@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
@@ -69,11 +70,11 @@ const Contact = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen py-16 px-6 bg-gradient-to-br from-[#081510] via-[#0f2c1f] to-[#06120c] relative overflow-hidden text-white"
+      className="min-h-screen pb-16 px-6 relative overflow-hidden text-white"
     >
       {/* Decorative background glows */}
       <div className="absolute top-1/4 left-10 w-96 h-96 bg-grass-400/20 rounded-full filter blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-sky-400/20 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/20 rounded-full filter blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-12">
@@ -91,16 +92,32 @@ const Contact = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-4 space-y-4"
           >
-            <p className="text-xl text-sky-300 font-extrabold">
+            <p className="text-xl text-[#73f0a5] font-extrabold">
               ¿Tienes alguna pregunta o propuesta? ¡Hablemos!
             </p>
-            <div className="flex flex-col items-center justify-center space-y-3 text-emerald-100 text-base font-semibold">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-emerald-100 text-sm sm:text-base font-semibold">
               <p className="flex items-center gap-2 bg-[#0e231a] px-4 py-2 rounded-xl border border-[#1e4f35]">
                 📱 Teléfono: <a href="tel:5613769390" className="text-[#73f0a5] hover:text-white font-extrabold transition-colors">5613769390</a>
               </p>
               <p className="flex items-center gap-2 bg-[#0e231a] px-4 py-2 rounded-xl border border-[#1e4f35]">
-                📧 Email: <a href="mailto:dimasantonio022@gmail.com" className="text-sky-300 hover:text-white font-extrabold transition-colors">dimasantonio022@gmail.com</a>
+                📧 Email: <a href="mailto:dimasantonio022@gmail.com" className="text-[#73f0a5] hover:text-white font-extrabold transition-colors">dimasantonio022@gmail.com</a>
               </p>
+              <a 
+                href="https://github.com/antonio406/portafolio-Antonio-Dimas-Fernandez" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex items-center gap-2 bg-[#0e231a] px-4 py-2 rounded-xl border border-[#1e4f35] hover:border-[#4cd137] text-[#73f0a5] hover:text-white font-extrabold transition-all hover:scale-105"
+              >
+                <FaGithub className="w-5 h-5 text-[#4cd137]" /> GitHub
+              </a>
+              <a 
+                href="https://www.linkedin.com/in/antonio-dimas-fernandez-05b9472a6/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex items-center gap-2 bg-[#0e231a] px-4 py-2 rounded-xl border border-[#1e4f35] hover:border-[#4cd137] text-[#73f0a5] hover:text-white font-extrabold transition-all hover:scale-105"
+              >
+                <FaLinkedin className="w-5 h-5 text-[#4cd137]" /> LinkedIn
+              </a>
               <p className="flex items-center gap-2 text-emerald-100 bg-[#0e231a] px-4 py-2 rounded-xl border border-[#1e4f35]">
                 📍 Ubicación: <span className="text-white font-black">Estado de México, México</span>
               </p>
@@ -181,7 +198,7 @@ const Contact = () => {
                 disabled={status === 'sending'}
                 className="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 border border-transparent 
                          text-base font-black rounded-2xl shadow-xl shadow-grass-500/30 text-white 
-                         bg-gradient-to-r from-grass-600 via-grass-500 to-sky-500 hover:from-grass-500 hover:to-sky-400 
+                         bg-gradient-to-r from-grass-600 via-grass-500 to-emerald-500 hover:from-grass-500 hover:to-emerald-400 
                          metallic-dual-border focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4cd137] 
                          disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-1 transition-all duration-200"
               >

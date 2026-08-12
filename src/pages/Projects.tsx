@@ -65,8 +65,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-sm font-extrabold text-sky-300 hover:text-sky-200 
-                       bg-[#081811] px-4 py-2 rounded-xl border border-sky-400/40 hover:border-sky-300 transition-all group"
+              className="inline-flex items-center text-sm font-extrabold text-[#73f0a5] hover:text-white 
+                       bg-[#081811] px-4 py-2 rounded-xl border border-[#73f0a5]/40 hover:border-[#73f0a5] transition-all group"
             >
               <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/>
@@ -96,6 +96,13 @@ const Projects = () => {
       liveUrl: "https://citas-lhxq.vercel.app/",
     },
     {
+      title: "Sistema de Citas (CodeIgniter)",
+      description:
+        "Sistema de agendamiento y administración de citas desarrollado con CodeIgniter (PHP) en el backend y MySQL como base de datos.",
+      technologies: ["CodeIgniter", "PHP", "MySQL", "Bootstrap", "CSS"],
+      liveUrl: "https://citascd3.freedev.app/index.php/login",
+    },
+    {
       title: "GJIMAR — Sitio Corporativo",
       description:
         "Sitio web profesional para GJIMAR, con diseño moderno y optimización SEO.",
@@ -108,6 +115,21 @@ const Projects = () => {
         "Sitio web de óptica desarrollado con HTML, CSS y JavaScript puro. Interfaz intuitiva y diseño responsive, optimizado para navegadores modernos.",
       technologies: ["HTML", "CSS", "JavaScript"],
       liveUrl: "https://antonio-1000.github.io/Baez_Opticos/index.html",
+    },
+  ];
+
+  const supportProjects: Project[] = [
+    {
+      title: "Benotto México",
+      description: "Soporte técnico y mantenimiento para el sitio web de Benotto México, la reconocida marca de bicicletas. Optimización de rendimiento y resolución de problemas técnicos.",
+      technologies: ["Yii", "PHP", "MySQL", "WooCommerce", "Vanilla CSS", "Bootstrap"],
+      liveUrl: "https://benotto.com/",
+    },
+    {
+      title: "Clientes — Aracely Austria",
+      description: "Soporte técnico y mantenimiento para el portal web corporativo de clientes de Aracely Austria.",
+      technologies: ["PHP", "CSS", "JavaScript", "MySQL"],
+      liveUrl: "https://clientes.aracelyaustria.com/",
     },
   ];
 
@@ -129,12 +151,11 @@ const Projects = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen pt-8 pb-16 px-4 sm:px-6 
-                 bg-gradient-to-br from-[#081510] via-[#0f2c1f] to-[#06120c] relative overflow-hidden text-white"
+      className="min-h-screen pb-16 px-4 sm:px-6 relative overflow-hidden text-white"
     >
       {/* Decorative glows */}
       <div className="absolute top-1/3 left-10 w-96 h-96 bg-grass-400/20 rounded-full filter blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-sky-400/20 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/20 rounded-full filter blur-3xl pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Sección de Proyectos */}
@@ -144,7 +165,7 @@ const Projects = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-6xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-sky-300 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-6xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-emerald-300 bg-clip-text text-transparent">
             Mis Proyectos
           </h1>
           <p className="text-lg text-emerald-100 max-w-2xl mx-auto font-medium">
@@ -172,7 +193,7 @@ const Projects = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-center mt-24 mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-sky-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl md:text-5xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-emerald-300 bg-clip-text text-transparent">
             Experiencia Profesional
           </h2>
           <p className="text-lg text-emerald-100 max-w-2xl mx-auto font-medium">
@@ -200,7 +221,7 @@ const Projects = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-center mt-24 mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-sky-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl md:text-5xl font-black mb-4 bg-gradient-to-r from-[#4cd137] via-[#73f0a5] to-emerald-300 bg-clip-text text-transparent">
             Soporte Técnico Web
           </h2>
           <p className="text-lg text-emerald-100 max-w-2xl mx-auto font-medium">
@@ -209,21 +230,16 @@ const Projects = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <ProjectCard
-              project={{
-                title: "Benotto México",
-                description: "Soporte técnico y mantenimiento para el sitio web de Benotto México, la reconocida marca de bicicletas. Optimización de rendimiento y resolución de problemas técnicos.",
-                technologies: ["Yii", "PHP", "MySQL", "WooCommerce","Vanilla css","Bootstrap"],
-                liveUrl: "https://benotto.com/",
-              }}
-              index={0}
-            />
-          </motion.div>
+          {supportProjects.map((project, index) => (
+            <motion.div
+              key={project.title}
+              initial={{ y: 50, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <ProjectCard project={project} index={index} />
+            </motion.div>
+          ))}
         </div>
       </div>
     </motion.div>
@@ -238,10 +254,10 @@ const DocCard = ({ doc, index }: { doc: Doc; index: number }) => {
       transition={{ duration: 0.6, delay: index * 0.1 }}
       whileHover={{ scale: 1.03 }}
       className="group relative bg-[#0e231a]/85 backdrop-blur-xl rounded-3xl overflow-hidden shadow-2xl 
-                 transition-all duration-300 metallic-dual-border hover:border-sky-400 p-7"
+                 transition-all duration-300 metallic-dual-border hover:border-[#73f0a5] p-7"
     >
       <div className="relative z-10">
-        <h3 className="text-xl font-extrabold mb-3 text-white group-hover:text-sky-300 transition-colors">
+        <h3 className="text-xl font-extrabold mb-3 text-white group-hover:text-[#73f0a5] transition-colors">
           {doc.title}
         </h3>
         <p className="text-emerald-100/90 text-sm mb-6 leading-relaxed font-medium">
